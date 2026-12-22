@@ -1,0 +1,20 @@
+/* Journals: two A4 pages side by side on screen, one page a sheet in print */
+:root{color-scheme:light}
+body{margin:0;background:#dfe3ea;color:#1b1d24;font-family:Lexend,system-ui,sans-serif}
+:focus-visible{outline:3px solid #0f6bd8;outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:#1e2431;color:#e9ecf3;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 16px;font-size:15px}
+.bar nav{display:flex;flex-wrap:wrap;gap:6px}.pr{display:flex;gap:6px;margin-left:auto}
+.b{display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:4px 14px;border-radius:10px;border:1px solid #4a5368;background:none;color:inherit;font:500 15px/1.2 Lexend,sans-serif;text-decoration:none;cursor:pointer}
+.b:hover{border-color:#fff}.b[aria-current]{background:#fff;color:#1e2431}.b.go{background:#4f9bff;border-color:#4f9bff;color:#0b1730;font-weight:600}
+.bar select{min-height:44px;border-radius:10px;border:0;padding:0 10px;font:600 16px Lexend,sans-serif;background:#fff;color:#1e2431}
+#sheets{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;padding:20px 0 40px}
+.sheet{--z:1;width:calc(794px*var(--z));height:calc(1123px*var(--z));background:#fff;flex:none;overflow:hidden}
+.sheet>div{width:794px;transform:scale(var(--z));transform-origin:0 0}
+@media screen and (max-width:1660px){.sheet{--z:.8}}@media screen and (max-width:1340px){.sheet{--z:.62}}@media screen and (max-width:1040px){.sheet{--z:.9}}@media screen and (max-width:740px){.sheet{--z:.45}.pr{margin-left:0}}
+@page{size:A4 portrait;margin:0}
+@media print{
+ .bar,#ja-copyright,#note{display:none!important}
+ body{background:#fff}#sheets{display:block;padding:0}
+ .sheet{--z:1;break-after:page;break-inside:avoid;height:1122px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.sheet:last-child{break-after:auto}
+}
+#note:empty{display:none}
