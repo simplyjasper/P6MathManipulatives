@@ -11,6 +11,7 @@ Digital maths manipulatives and printable journals for Primary 6, in one website
 | 3 Percentage | `chapters/percentage.*`, `journals/percentage.js` |
 | 4 Angles | `chapters/angles.*`, `journals/angles.js` |
 | 5 Circles | `chapters/circles.*`, `journals/circles.js` |
+| 6 Volume | `chapters/volume.*`, `journals/volume.js` |
 
 `index.html`, `home.css` and `app.js` are the home page and the chapter menu. `journal.css` sets how the journals look and print.
 

@@ -185,10 +185,11 @@ function fit(){const el=stage.querySelector('.fitw');if(!el)return;el.style.zoom
 const still=()=>S.speed==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches;
 const save=()=>{try{localStorage.setItem('p6c4',JSON.stringify(S))}catch(e){}};
 function render(dir=0){
+const zm=stage.querySelector('.fitw')?.style.zoom;
  bi=0;document.body.classList.toggle('noanim',S.speed==='off'||dir!==1);document.documentElement.style.setProperty('--sp',S.speed==='slow'?2:1);
  S.tool==='word'?rWord():S.tool==='quiz'?rQuiz():rTool();
  if(dir===1&&!still()){const f=S.speed==='slow'?2:1;$$('.stp.now').forEach(e=>e.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:350*f,fill:'backwards'}))}
- if(!FZ)fit();panel();save();
+ if(!FZ)fit();else if(zm)stage.querySelector('.fitw').style.zoom=zm;panel();save();
 }
 const go=k=>{rv.clear();open.clear();S.step=k};
 function next(){if(S.step>=total-1){if(S.tool==='quiz')newQ();go(0);render(0)}else{go(S.step+1);render(1)}}
