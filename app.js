@@ -24,11 +24,29 @@ const PANEL=`<main id="stage" aria-live="polite"></main>
  <div class="sh">Steps</div>
  <div class="grid2"><button class="btn ghost" data-act="back">Back</button><button class="btn" data-act="next">Next step</button></div>
  <div class="grid2"><button class="btn ghost" id="toEnd">Show answer</button><button class="btn ghost" id="toStart">Start again</button></div>
- <label class="chk"><input type="checkbox" id="oBlank"> Blanks in the steps (tap “?” to reveal)</label>
+ <label class="chk" title="Tap “?” to reveal"><input type="checkbox" id="oBlank"> Blanks in the steps (tap “?”)</label>
  <div class="f"><span>Animation</span><div class="seg2" id="spd"><button data-v="slow">Slow</button><button data-v="normal">Normal</button><button data-v="off">Off</button></div></div>
- <div class="pf"><button class="btn ghost wide" id="fs">Full screen</button><p class="tip">Clicker or keyboard: → or Space for the next step, ← to go back. After the last step, → opens the next activity.</p></div>
+ <div class="pf"><p class="tip" title="After the last step, → opens the next activity.">Keys: → or Space for next, ← for back</p></div>
 </aside>
-<button id="openTab" aria-label="Show settings">Settings ⟨</button>`;
+<div id="edge"><button id="fs" aria-label="Full screen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span>Full screen</span></button><button id="openTab" aria-label="Show settings">Settings ⟨</button></div>`;
+
+/* settings bar: use the largest size that fits on the screen; the full screen button is outside the bar */
+function fitPanel(signal){
+ const p=document.getElementById('panel'),fs=document.getElementById('fs');if(!p)return;
+ let top=document;try{if(parent.document&&parent.document.documentElement)top=parent.document}catch(e){}
+ const label=()=>{const t=top.fullscreenElement?'Exit full screen':'Full screen';fs.querySelector('span').textContent=t;fs.setAttribute('aria-label',t);fs.title=t};
+ fs.hidden=!top.fullscreenEnabled;top.addEventListener('fullscreenchange',label,signal?{signal}:undefined);label();
+ let n=0;
+ const fit=()=>{n=0;if(!p.clientHeight)return;
+  p.querySelectorAll('.f').forEach(f=>{const s=f.querySelector(':scope>.seg,:scope>.seg2');f.classList.toggle('up',!!s&&[...s.children].some(b=>b.textContent.length*6.4>168/s.children.length-8))});
+  p.querySelectorAll('.chk').forEach(c=>{const o=[c.previousElementSibling,c.nextElementSibling].find(x=>x&&x.matches('.chk'));c.classList.toggle('half',!!o&&c.textContent.trim().length<20&&o.textContent.trim().length<20)});
+  const fits=()=>p.scrollHeight<=p.clientHeight;delete p.dataset.l;
+  for(let d=0;d<5;d++){p.dataset.d=d;if(fits())break}
+  if(p.querySelector('textarea')&&fits()){for(let l=1;l<5;l++){p.dataset.l=l;if(fits())return}delete p.dataset.l}};
+ const ask=()=>{n=n||requestAnimationFrame(fit)};
+ new MutationObserver(ask).observe(p,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['style','hidden']});
+ new ResizeObserver(ask).observe(p);fit();document.fonts&&document.fonts.ready.then(ask);
+}
 
 /* The address after # says what to show: #home, #circles, #circles-area-of-a-circle, #circles-journal-b */
 function route(){
@@ -75,6 +93,7 @@ function openChapter(c){
   open:n=>{location.hash=SITE.find(x=>x.n===n).id},
   on:(target,type,fn)=>target.addEventListener(type,fn,{signal}), /* removed when the chapter closes */
  });
+ fitPanel(signal);
  if(!route().tool)location.replace(`#${c.id}-${$id('tool').value}`); /* so the Back button returns here */
 }
 function drawHome(){
