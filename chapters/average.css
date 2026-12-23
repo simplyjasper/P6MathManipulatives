@@ -172,7 +172,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .wf{grid-column:1/-1}
 .geo rect{stroke:var(--ink);stroke-width:2.5;fill:#fff}
 .geo .c0{fill:#ffc94d}.geo .c1{fill:#f4776b}.geo .c2{fill:#8fce7a}.geo .c3{fill:#b79ae0}.geo .c4{fill:#7cc0ee}.geo .c5{fill:#f7a3c4}.geo .c6{fill:#f3a65a}.geo .c7{fill:#a9b4c4}
-.mvd{pointer-events:none}.geo.wtr .c0{fill:#ffe08f}.geo.wtr .c1{fill:#ffb3ab}.geo.wtr .c2{fill:#b9e6a8}.geo.wtr .c3{fill:#d6c4f2}.geo.wtr .c4{fill:#b5dcf7}.geo .av{stroke:#d6246e;stroke-width:4;stroke-dasharray:12 7}.geo .wt{fill:#9fd3f5;stroke:none}.geo .tk{stroke-width:1.6}
+.tp{fill:#fff;stroke:#1b1d24;stroke-width:2}.mvd{pointer-events:none}.geo.wtr .c0{fill:#ffe08f}.geo.wtr .c1{fill:#ffb3ab}.geo.wtr .c2{fill:#b9e6a8}.geo.wtr .c3{fill:#d6c4f2}.geo.wtr .c4{fill:#b5dcf7}.geo .av{stroke:#d6246e;stroke-width:4;stroke-dasharray:12 7}.geo .wt{fill:#9fd3f5;stroke:none}.geo .tk{stroke-width:1.6}
 .geo .gbar{fill:#8dbdeb}.geo .ab{fill:#ff9fb6c0;stroke:#d6246e}.geo .bl{fill:#fff;fill-opacity:.55;stroke:#0f6bd8;stroke-dasharray:7 6}
 .geo .cd{fill:#fff;stroke:#5d6270}.geo .cd.lo{fill:#d8ebfb}.geo .cd.hi{fill:#ffdde6;stroke:#d6246e}
 .geo .pr0{stroke:#d6246e}.geo .pr1{stroke:#0f6bd8}.geo .pr2{stroke:#2f8f3a}.geo .pr3{stroke:#a2690a}.geo .ptr{fill:#d6246e;stroke:none}
