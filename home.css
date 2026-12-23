@@ -7,7 +7,7 @@ a{color:inherit}
 .top{padding:26px 24px 22px;max-width:1200px;margin:0 auto}
 h1{margin:0;font:600 clamp(32px,4.4vw,50px)/1.05 Fredoka,Lexend,sans-serif}
 .ch{padding:26px 24px 30px}
-#c-fractions{background:#fde9a6}#c-ratio{background:#c3e0f7}#c-percentage{background:#cdeabc}#c-angles{background:#e0d0f2}#c-circles{background:#fcd0da}#c-volume{background:#bfe9e1}#c-average{background:#fbd9b8;padding-bottom:44px}
+#c-fractions{background:#fde9a6}#c-ratio{background:#c3e0f7}#c-percentage{background:#cdeabc}#c-angles{background:#e0d0f2}#c-circles{background:#fcd0da}#c-volume{background:#bfe9e1}#c-average{background:#fbd9b8}#c-algebra{background:#e3eab4;padding-bottom:44px}
 .in{max-width:1152px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:36px;align-items:center}
 .pic{display:block}.pic svg{display:block;width:100%;height:auto;max-height:190px}
 h2{margin:0 0 12px;font:600 34px/1.05 Fredoka,Lexend,sans-serif}
