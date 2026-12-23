@@ -139,3 +139,6 @@ body.closed #openTab{display:block}
 a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
 #view{display:contents}
 #note:empty{display:none}
+/* the button for the next activity */
+a.bigbtn{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:inherit}a.bigbtn.primary{color:#fff}
+@media(max-width:820px){.actions .bigbtn{padding:8px 18px;font-size:17px}}

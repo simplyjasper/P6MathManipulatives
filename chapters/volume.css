@@ -179,3 +179,6 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 /* table of last digits */
 .dgs{display:flex;gap:40px;justify-content:center}.dg{border-collapse:collapse;font-size:clamp(20px,2vw,32px);font-weight:500}.dg td{padding:7px 18px;border-bottom:2px solid var(--line);text-align:right}.dg td b{color:var(--warn)}.dg tr.on td{background:#ffdde6;font-weight:600}
 @media(max-width:820px){.dgs{gap:12px}.dg{font-size:16px}.dg td{padding:5px 7px}}
+/* the button for the next activity */
+a.bigbtn{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:inherit}a.bigbtn.primary{color:#fff}
+@media(max-width:820px){.actions .bigbtn{padding:8px 18px;font-size:17px}}

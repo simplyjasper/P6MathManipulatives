@@ -180,3 +180,6 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .geo .bx{fill:#e6b980}.geo .bx2{fill:#d69c58}.geo .pan{fill:#f2cf6b}.geo .cell{fill:#fff;stroke-width:2}.geo .blot{fill:#1b1d24;stroke:none}.geo .pap{fill:#eef6f9}.geo .bm{fill:#8a5a33}.geo .rp{stroke:#c08a4d;stroke-width:9}
 .geo .hfr{fill:#ff9fb655;stroke:#d6246e;stroke-width:3}.geo .hfb{fill:#7cc0ee44;stroke:#0f6bd8;stroke-width:3}
 .geo text.lf{text-anchor:start}
+/* the button for the next activity */
+a.bigbtn{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:inherit}a.bigbtn.primary{color:#fff}
+@media(max-width:820px){.actions .bigbtn{padding:8px 18px;font-size:17px}}

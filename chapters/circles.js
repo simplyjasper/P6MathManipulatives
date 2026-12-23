@@ -19,7 +19,9 @@ const T=s=>String(s).replace(/\{\{(.*?)\}\}/g,(m,v)=>{const i=bi++;return S.blan
 const Q='<span class="q">?</span>',q=(on,t)=>on&&!S.blanks?t:Q;
 const top=(h,s)=>`<div class="top"><h1>${h}</h1><span>${s}</span></div>`;
 const cap=(t,x,ck,fin)=>`<div class="cap ${fin?'fin':''}"><div><div class="ct">${T(t)}</div>${x?`<div class="cx">${T(x)}</div>`:''}${ck?`<div class="ck">${ck}</div>`:''}</div></div>`;
-const actions=(n,last='Start again')=>{total=n;return `<div class="actions"><button class="bigbtn" data-act="back" ${S.step===0?'disabled':''}>Back</button><div class="dots">${seq(n).map(i=>`<i class="${i<=S.step?'dt':''}"></i>`).join('')}</div><button class="bigbtn primary" data-act="next">${S.step>=n-1?last:'Next step'}</button></div>`};
+/* opens the next activity, or the next chapter */
+const nxt=c=>{const x=site.next(slugOf());return x?`<a class="bigbtn ${c}" href="${x.href}">Next: ${x.label}</a>`:''};
+const actions=(n,last='Start again')=>{total=n;return `<div class="actions"><button class="bigbtn" data-act="back" ${S.step===0?'disabled':''}>Back</button><div class="dots">${seq(n).map(i=>`<i class="${i<=S.step?'dt':''}"></i>`).join('')}</div>${S.step<n-1?'<button class="bigbtn primary" data-act="next">Next step</button>':last!=='Start again'||!site.next(slugOf())?`<button class="bigbtn primary" data-act="next">${last}</button>${nxt('')}`:'<button class="bigbtn" data-act="again">Start again</button>'+nxt('primary')}</div>`};
 const story=(own,def)=>`<p class="story">${own&&own.trim()?pretty(own):def}</p>`;
 const K=['ka','kb','kc'],BR=a=>a.map(x=>`{{${x}}}`).join(' : ');
 /* keep a ratio on one line */
@@ -182,7 +184,7 @@ const zm=stage.querySelector('.fitw')?.style.zoom;
  if(!FZ)fit();else if(zm)stage.querySelector('.fitw').style.zoom=zm;panel();save();
 }
 const go=k=>{rv.clear();open.clear();S.step=k};
-function next(){if(S.step>=total-1){if(S.tool==='quiz')newQ();go(0);render(0)}else{go(S.step+1);render(1)}}
+function next(){if(S.step>=total-1){const x=S.tool!=='quiz'&&site.next(slugOf());if(x)return void(location.hash=x.href);if(S.tool==='quiz')newQ();go(0);render(0)}else{go(S.step+1);render(1)}}
 function back(){if(S.step>0){go(S.step-1);render(-1)}}
 
 /* ---------- settings ---------- */
@@ -225,7 +227,7 @@ function rand(){const X=cur(),P=spec();for(let i=0;i<20000;i++){const v=P.rnd(X)
 function pick(s){if(!SLUG[s])return;S.tool=SLUG[s];go(0);render(0)}
 site.on(document,'click',e=>{
  const t=e.target.closest('button');if(!t)return;const d=t.dataset,par=t.parentElement.id;
- if(d.act)return d.act==='next'?next():back();
+ if(d.act==='again'){go(0);return render(0)}if(d.act)return d.act==='next'?next():back();
  if(d.rv!=null){rv.add(+d.rv);return render(0)}
  if(d.open!=null){const k=+d.open;open.has(k)?open.delete(k):open.add(k);return render(0)}
  if(par==='spd'){S.speed=d.v;return render(0)}if(par==='qC'){S.quiz.c=+d.v;newQ();go(0);return render(0)}

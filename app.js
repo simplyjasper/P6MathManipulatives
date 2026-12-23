@@ -26,7 +26,7 @@ const PANEL=`<main id="stage" aria-live="polite"></main>
  <div class="grid2"><button class="btn ghost" id="toEnd">Show answer</button><button class="btn ghost" id="toStart">Start again</button></div>
  <label class="chk"><input type="checkbox" id="oBlank"> Blanks in the steps (tap “?” to reveal)</label>
  <div class="f"><span>Animation</span><div class="seg2" id="spd"><button data-v="slow">Slow</button><button data-v="normal">Normal</button><button data-v="off">Off</button></div></div>
- <div class="pf"><button class="btn ghost wide" id="fs">Full screen</button><p class="tip">Clicker or keyboard: → or Space for the next step, ← to go back.</p></div>
+ <div class="pf"><button class="btn ghost wide" id="fs">Full screen</button><p class="tip">Clicker or keyboard: → or Space for the next step, ← to go back. After the last step, → opens the next activity.</p></div>
 </aside>
 <button id="openTab" aria-label="Show settings">Settings ⟨</button>`;
 
@@ -69,6 +69,9 @@ function openChapter(c){
   chapters:SITE,
   tool:()=>{const r=route();return r.v==='chapter'&&r.c===c?r.tool:''},
   setTool:t=>{location.hash=`${c.id}-${t}`},
+  /* what comes after the activity on the screen: {href, label} */
+  next:t=>{const i=c.tools.findIndex(([s])=>s===t)+1,d=SITE[SITE.indexOf(c)+1];
+   return i<c.tools.length?{href:`#${c.id}-${c.tools[i][0]}`,label:c.tools[i][1]}:d?{href:`#${d.id}-${d.tools[0][0]}`,label:`Chapter ${d.n}, ${d.t}`}:null},
   open:n=>{location.hash=SITE.find(x=>x.n===n).id},
   on:(target,type,fn)=>target.addEventListener(type,fn,{signal}), /* removed when the chapter closes */
  });

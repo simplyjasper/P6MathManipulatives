@@ -26,7 +26,9 @@ const T=s=>String(s).replace(/\{\{(.*?)\}\}/g,(m,v)=>{const i=bi++;return S.blan
 const Q='<span class="q">?</span>',q=(on,t)=>on&&!S.blanks?t:Q;
 const top=(h,s)=>`<div class="top"><h1>${h}</h1><span>${s}</span></div>`;
 const cap=(t,x,ck,fin)=>`<div class="cap ${fin?'fin':''}"><div><div class="ct">${T(t)}</div>${x?`<div class="cx">${T(x)}</div>`:''}${ck?`<div class="ck">${ck}</div>`:''}</div></div>`;
-const actions=(n,last='Start again')=>{total=n;return `<div class="actions"><button class="bigbtn" data-act="back" ${S.step===0?'disabled':''}>Back</button><div class="dots">${seq(n).map(i=>`<i class="${i<=S.step?'dt':''}"></i>`).join('')}</div><button class="bigbtn primary" data-act="next">${S.step>=n-1?last:'Next step'}</button></div>`};
+/* opens the next activity, or the next chapter */
+const nxt=c=>{const x=site.next(slugOf());return x?`<a class="bigbtn ${c}" href="${x.href}">Next: ${x.label}</a>`:''};
+const actions=(n,last='Start again')=>{total=n;return `<div class="actions"><button class="bigbtn" data-act="back" ${S.step===0?'disabled':''}>Back</button><div class="dots">${seq(n).map(i=>`<i class="${i<=S.step?'dt':''}"></i>`).join('')}</div>${S.step<n-1?'<button class="bigbtn primary" data-act="next">Next step</button>':last!=='Start again'||!site.next(slugOf())?`<button class="bigbtn primary" data-act="next">${last}</button>${nxt('')}`:'<button class="bigbtn" data-act="again">Start again</button>'+nxt('primary')}</div>`};
 const story=(own,def)=>`<p class="story">${own.trim()?pretty(own):def}</p>`;
 
 /* ---------- pictures: W wholes, each cut into U parts; c(i) gives [class, label, delay] ---------- */
@@ -75,7 +77,7 @@ function rStrip(){
   :cap(df<0?`Not yet. The pieces are shorter than ${I(p)}.`:`Too long. The pieces are longer than ${I(p)}.`,same?`${P.length} × ${fr(1,P[0])} = ${A(t)}`:`The pieces make ${A(t)}.`,df>0&&same?`${fr(1,P[0])} pieces ${DN.includes(P[0])&&p[0]*P[0]%p[1]===0?'fit, but there are too many now.':`do not fit ${I(p)} exactly. Try another size.`}`:'');
  stage.innerHTML=top('Fraction strips','Which pieces fit?')+`<div class="fitw">${msg}<div class="tray"><div class="st"><div class="pc d1" style="width:100%">1 whole</div></div><div class="st"><div class="pc on" style="width:${val(p)*100}%">${I(p)}</div></div>
  <div class="st box" id="tray" aria-label="Tray">${P.map((d,i)=>`<button class="pc d${d}" data-out="${i}" style="width:${100/d}%" aria-label="Take out 1/${d}">${fr(1,d)}</button>`).join('')||'<span class="hintx">Put pieces here</span>'}</div></div>
- <div class="pal">${DN.map(d=>`<button class="pc d${d}" data-add="${d}" aria-label="Add 1/${d}">${fr(1,d)}</button>`).join('')}</div></div><div class="actions"><button class="bigbtn" data-act="back" ${P.length?'':'disabled'}>Take one out</button><button class="bigbtn" id="clr" ${P.length?'':'disabled'}>Clear</button><button class="bigbtn primary" data-act="next">Add another ${txt([1,X.last])}</button></div>`;
+ <div class="pal">${DN.map(d=>`<button class="pc d${d}" data-add="${d}" aria-label="Add 1/${d}">${fr(1,d)}</button>`).join('')}</div></div><div class="actions"><button class="bigbtn" data-act="back" ${P.length?'':'disabled'}>Take one out</button><button class="bigbtn" id="clr" ${P.length?'':'disabled'}>Clear</button><button class="bigbtn primary" data-act="next">Add another ${txt([1,X.last])}</button>${nxt('')}</div>`;
 }
 function addPc(d){const X=S.strip;X.last=d;const P=[...X.pcs,d];if(val(sum(P))<=1+1e-9)X.pcs=P;rv.clear();render(0)}
 /* ---------- 5. flip the divisor ---------- */
@@ -165,7 +167,7 @@ function render(dir=0){
  fit();panel();save();
 }
 const go=k=>{rv.clear();open.clear();S.step=k};
-function next(){if(S.tool==='strip')return addPc(S.strip.last);if(S.step>=total-1){if(S.tool==='quiz')newQ();go(0);render(0)}else{go(S.step+1);render(1)}}
+function next(){if(S.tool==='strip')return addPc(S.strip.last);if(S.step>=total-1){const x=S.tool!=='quiz'&&site.next(slugOf());if(x)return void(location.hash=x.href);if(S.tool==='quiz')newQ();go(0);render(0)}else{go(S.step+1);render(1)}}
 function back(){if(S.tool==='strip'){S.strip.pcs=S.strip.pcs.slice(0,-1);return render(0)}if(S.step>0){go(S.step-1);render(-1)}}
 
 /* ---------- settings ---------- */
@@ -234,7 +236,7 @@ function rand(){
 function pick(s){if(!SLUG[s])return;S.tool=SLUG[s];go(0);render(0)}
 site.on(document,'click',e=>{
  const t=e.target.closest('button');if(!t)return;const d=t.dataset,par=t.parentElement.id;
- if(d.act)return d.act==='next'?next():back();
+ if(d.act==='again'){go(0);return render(0)}if(d.act)return d.act==='next'?next():back();
  if(d.rv!=null){rv.add(+d.rv);return render(0)}
  if(d.open!=null){const k=+d.open;open.has(k)?open.delete(k):open.add(k);return render(0)}
  if(d.out!=null){S.strip.pcs=S.strip.pcs.filter((_,i)=>i!==+d.out);return render(0)}

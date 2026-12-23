@@ -188,3 +188,6 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .geo .bmx{stroke-width:7}.geo .hi2{stroke:#d6246e;stroke-width:4}.geo .mg{fill:#fff1cf}.geo .mg.mid{fill:#fbd35f}.geo .mg.hit{fill:#ffdde6}
 .geo .ms{stroke:#a2690a;stroke-width:7}.geo .ms.k1{stroke:#1d7fa8}.geo .ms.r{stroke:#d6246e}
 .at td,.at th{white-space:nowrap}.at.c2 th{text-align:center;max-width:none}.at.c2 td{padding:0 18px}.at.c2 tr:first-child td{border:3px solid var(--ink)}.at .on td{background:#fff1cf}
+/* the button for the next activity */
+a.bigbtn{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:inherit}a.bigbtn.primary{color:#fff}
+@media(max-width:820px){.actions .bigbtn{padding:8px 18px;font-size:17px}}
