@@ -12,6 +12,7 @@ Digital maths manipulatives and printable journals for Primary 6, in one website
 | 4 Angles | `chapters/angles.*`, `journals/angles.js` |
 | 5 Circles | `chapters/circles.*`, `journals/circles.js` |
 | 6 Volume | `chapters/volume.*`, `journals/volume.js` |
+| 7 Average | `chapters/average.*`, `journals/average.js` |
 
 `index.html`, `home.css` and `app.js` are the home page and the chapter menu. `journal.css` sets how the journals look and print.
 
@@ -23,4 +24,4 @@ Add one of these to the end of the website address:
 - `#circles-area-of-a-circle` opens one manipulative
 - `#circles-journal-b` opens Journal B
 
-© 2026 Jasper Ang
+© 2027 Jasper Ang
